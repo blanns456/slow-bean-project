@@ -1,0 +1,94 @@
+<div class="experience" [class.motion-paused]="paused()" [class.no-webgl]="!webglAvailable()" [class.coffee-left]="activeChapter() % 2 === 1" [attr.data-chapter]="activeChapter()" [style.--cup-color]="drinks[selectedDrink()].cupColor" [style.--drink-color]="drinks[selectedDrink()].preview">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="scene-halo" aria-hidden="true"></div>
+  <div class="static-coffee" aria-hidden="true"><div class="static-saucer"></div><div class="static-cup"><span class="static-liquid"></span><span class="static-handle"></span><span class="static-brand">slow bean.</span></div></div>
+  <canvas #stage class="stage" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Slow Bean home">
+      <span class="brand-icon" aria-hidden="true"></span>
+      <span>slow bean<span class="brand-dot">.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      @for (chapter of chapters; track chapter.id; let i = $index) {
+        <a [href]="'#' + chapter.id" [class.active]="activeChapter() === i" [attr.aria-current]="activeChapter() === i ? 'location' : null">{{ chapter.title }}</a>
+      }
+    </nav>
+    <a class="header-action" href="#menu">Explore menu <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section id="home" class="chapter hero is-visible" aria-labelledby="home-title">
+      <div class="chapter-inner">
+        <div class="chapter-copy">
+          <div class="eyebrow"><span></span> Specialty coffee &amp; everyday rituals</div>
+          <h1 id="home-title">Good coffee.<br><em>Better days.</em></h1>
+          <p>Take a breath, slow down and savor the little things. Every cup is a moment worth making time for.</p>
+          <a href="#menu" class="primary-action">Find your favorite <span class="action-icon" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="object-label" aria-hidden="true">
+          <span class="object-line"></span>
+          <div><strong>{{ drinks[selectedDrink()].name }}</strong><small>Made to be savored</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coffee" class="chapter chapter-right" aria-labelledby="coffee-title">
+      <div class="chapter-inner">
+        <div class="chapter-copy">
+          <div class="eyebrow"><span></span> From bean to cup</div>
+          <h2 id="coffee-title">A little<br>more <em>care.</em></h2>
+          <p>Thoughtfully chosen beans. A balanced roast. Every espresso pulled with intention, for a cup that's smooth from the first sip to the last.</p>
+          <div class="coffee-notes"><span>Caramel</span><i></i><span>Chocolate</span><i></i><span>Roasted nuts</span></div>
+          <a class="text-action" href="#menu">Meet the menu <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="chapter menu-chapter" aria-labelledby="menu-title">
+      <div class="chapter-inner">
+        <div class="chapter-copy">
+          <div class="eyebrow"><span></span> The coffee bar</div>
+          <h2 id="menu-title">Your daily<br><em>favorite.</em></h2>
+          <div class="drink-picker" aria-label="Choose a drink">
+            @for (drink of drinks; track drink.name; let i = $index) {
+              <button type="button" class="drink-option" [class.selected]="selectedDrink() === i" [attr.aria-pressed]="selectedDrink() === i" (click)="selectDrink(i)">
+                <span class="drink-swatch" [style.--swatch]="drink.preview"></span>
+                <span>{{ drink.name }}</span>
+                <span class="drink-price">₱{{ drink.price }}</span>
+              </button>
+            }
+          </div>
+          <p class="drink-description" aria-live="polite">{{ drinks[selectedDrink()].description }}</p>
+          <a class="text-action" href="#visit">Come by for a cup <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="chapter chapter-right final-chapter" aria-labelledby="visit-title">
+      <div class="chapter-inner">
+        <div class="chapter-copy">
+          <div class="eyebrow"><span></span> You’re always welcome</div>
+          <h2 id="visit-title">Stay<br><em>awhile.</em></h2>
+          <p>A space for good coffee, slow mornings, and conversations that turn into afternoons.</p>
+          <div class="shop-hours"><span>Open daily</span><strong>8:00 AM – 8:00 PM</strong></div>
+          <a class="primary-action" href="#menu">See the menu <span class="action-icon" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="experience-footer">
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-icon"><i></i></div><span>{{ activeChapter() === 3 ? 'Make time for coffee' : 'Scroll to discover' }}</span>
+    </div>
+    <div class="chapter-progress" aria-hidden="true">
+      <span>0{{ activeChapter() + 1 }} <b>/</b> 04</span>
+      <div class="progress-track"><i [style.transform]="'scaleX(' + progress() + ')'"></i></div>
+    </div>
+    <button type="button" class="motion-control" (click)="toggleMotion()" [attr.aria-label]="paused() ? 'Resume ambient motion' : 'Pause ambient motion'">
+      <span class="motion-icon" [class.play]="paused()" aria-hidden="true"></span>
+      <span>{{ paused() ? 'Play motion' : 'Pause motion' }}</span>
+    </button>
+  </footer>
+</div>
